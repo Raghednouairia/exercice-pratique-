@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Git &amp; GitHub — Accueil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="dot">●</span> git-workshop</a>
+    <div class="nav-links">
+      <a href="member1.html">member1</a>
+      <a href="member2.html">member2</a>
+      <a href="member3.html">member3</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">● 4 participants · 1 dépôt · 0 conflits (pour l'instant)</span>
+    <h1>Apprenez Git en le <span class="accent">pratiquant</span>,<br>pas en le regardant.</h1>
+    <p class="lede">
+      Un atelier pratique où chaque stagiaire clone ce dépôt, travaille sur sa propre branche,
+      personnalise sa page, puis fusionne son travail dans <code>main</code> via une Pull Request.
+      À la fin, vous ne lirez plus jamais un message d'erreur Git sans comprendre ce qu'il veut dire.
+    </p>
+    <div class="cta-row">
+      <a href="#objectif" class="btn btn-primary">Voir l'objectif ↓</a>
+      <a href="#commandes" class="btn btn-ghost">Aide-mémoire des commandes</a>
+    </div>
+
+    <div class="graph-wrap">
+      <svg viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg">
+        <!-- main line -->
+        <line x1="40" y1="120" x2="860" y2="120" stroke="#232d3d" stroke-width="2"/>
+        <line x1="40" y1="120" x2="220" y2="120" stroke="#7dd3fc" stroke-width="3"/>
+        <line x1="700" y1="120" x2="860" y2="120" stroke="#7dd3fc" stroke-width="3"/>
+
+        <!-- branch curves: member1 (top), member2 (mid), member3 (bottom) -->
+        <path d="M220,120 C 280,120 280,40 340,40 L 620,40 C 660,40 660,120 700,120" fill="none" stroke="#3fb950" stroke-width="3"/>
+        <path d="M220,120 C 280,120 280,120 340,120 L 620,120 C 660,120 660,120 700,120" fill="none" stroke="#e3b341" stroke-width="3" opacity="0"/>
+        <path d="M220,120 C 280,120 280,80 340,80 L 620,80 C 660,80 660,120 700,120" fill="none" stroke="#e3b341" stroke-width="3"/>
+        <path d="M220,120 C 280,120 280,180 340,180 L 620,180 C 660,180 660,120 700,120" fill="none" stroke="#f85149" stroke-width="3"/>
+
+        <!-- main commits -->
+        <circle cx="60" cy="120" r="7" fill="#0b0f14" stroke="#7dd3fc" stroke-width="3"/>
+        <text x="52" y="145" class="commit-label" text-anchor="middle">init</text>
+
+        <circle cx="220" cy="120" r="7" fill="#0b0f14" stroke="#7dd3fc" stroke-width="3"/>
+        <text x="220" y="145" class="commit-label" text-anchor="middle">setup</text>
+
+        <!-- branch labels -->
+        <text x="330" y="34" class="branch-label" fill="#3fb950">feature/member1</text>
+        <text x="330" y="74" class="branch-label" fill="#e3b341">feature/member2</text>
+        <text x="330" y="196" class="branch-label" fill="#f85149">feature/member3</text>
+
+        <!-- branch commits -->
+        <circle cx="420" cy="40" r="7" fill="#0b0f14" stroke="#3fb950" stroke-width="3"/>
+        <circle cx="540" cy="40" r="7" fill="#0b0f14" stroke="#3fb950" stroke-width="3"/>
+        <circle cx="420" cy="80" r="7" fill="#0b0f14" stroke="#e3b341" stroke-width="3"/>
+        <circle cx="540" cy="80" r="7" fill="#0b0f14" stroke="#e3b341" stroke-width="3"/>
+        <circle cx="420" cy="180" r="7" fill="#0b0f14" stroke="#f85149" stroke-width="3"/>
+        <circle cx="540" cy="180" r="7" fill="#0b0f14" stroke="#f85149" stroke-width="3"/>
+
+        <!-- merge commit -->
+        <circle cx="700" cy="120" r="9" fill="#0b0f14" stroke="#eef1f6" stroke-width="3"/>
+        <text x="700" y="145" class="commit-label" text-anchor="middle">merge</text>
+
+        <circle cx="820" cy="120" r="7" fill="#0b0f14" stroke="#7dd3fc" stroke-width="3"/>
+        <text x="820" y="145" class="commit-label" text-anchor="middle">🎉 done</text>
+
+        <text x="20" y="230" class="commit-label" fill="#4b5768">main</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="objectif">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Objectif de l'exercice</span>
+      <h2>Maîtriser le cycle de vie complet d'un projet Git</h2>
+      <p>
+        Ce n'est pas un exercice sur HTML ou CSS — c'est un exercice sur Git. Le site sert de terrain
+        de jeu : le contenu importe peu, ce qui compte, c'est la manière dont vous le versionnez.
+      </p>
+    </div>
+    <div class="card-grid">
+      <div class="member-card">
+        <div class="branch-tag">clone &amp; setup</div>
+        <h3>1. Cloner le dépôt</h3>
+        <p>Chaque stagiaire clone le dépôt en local et configure son identité Git.</p>
+      </div>
+      <div class="member-card">
+        <div class="branch-tag">branch</div>
+        <h3>2. Créer sa branche</h3>
+        <p>Une branche <code>feature/memberX</code> par personne — jamais de commit direct sur <code>main</code>.</p>
+      </div>
+      <div class="member-card">
+        <div class="branch-tag">commit</div>
+        <h3>3. Personnaliser sa page</h3>
+        <p>Modifier <code>memberX.html</code> avec ses vraies informations, en plusieurs commits clairs.</p>
+      </div>
+      <div class="member-card">
+        <div class="branch-tag">push &amp; PR</div>
+        <h3>4. Ouvrir une Pull Request</h3>
+        <p>Pousser la branche sur GitHub et ouvrir une PR vers <code>main</code>.</p>
+      </div>
+      <div class="member-card">
+        <div class="branch-tag">review</div>
+        <h3>5. Relire un.e collègue</h3>
+        <p>Chacun relit et approuve la PR d'un autre membre avant fusion.</p>
+      </div>
+      <div class="member-card">
+        <div class="branch-tag">merge</div>
+        <h3>6. Fusionner &amp; résoudre</h3>
+        <p>Fusionner dans <code>main</code> et résoudre les conflits éventuels ensemble.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Les branches de l'équipe</span>
+      <h2>Trois stagiaires, trois branches, trois pages</h2>
+      <p>Cliquez sur une carte pour voir la page — puis ouvrez le fichier correspondant et faites-la vôtre.</p>
+    </div>
+    <div class="card-grid">
+      <a href="member1.html" class="member-card">
+        <div class="branch-tag">feature/member1</div>
+        <h3>Member 1</h3>
+        <p>Page d'introduction à personnaliser — memberX.html</p>
+      </a>
+      <a href="member2.html" class="member-card">
+        <div class="branch-tag">feature/member2</div>
+        <h3>Member 2</h3>
+        <p>Page d'introduction à personnaliser — memberX.html</p>
+      </a>
+      <a href="member3.html" class="member-card">
+        <div class="branch-tag">feature/member3</div>
+        <h3>Member 3</h3>
+        <p>Page d'introduction à personnaliser — memberX.html</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="commandes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Aide-mémoire</span>
+      <h2>Les commandes dont vous aurez besoin</h2>
+      <p>Dans l'ordre où vous les utiliserez, à peu près.</p>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar"><span></span><span></span><span></span></div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">$</span><span class="cmd">git clone &lt;url-du-depot&gt;</span><span class="comment"># récupérer le projet</span></div>
+        <div class="line"><span class="prompt">$</span><span class="cmd">git checkout -b feature/memberX</span><span class="comment"># créer sa branche</span></div>
+        <div class="line"><span class="prompt">$</span><span class="cmd">git status</span><span class="comment"># voir ce qui a changé</span></div>
+        <div class="line"><span class="prompt">$</span><span class="cmd">git add memberX.html</span><span class="comment"># préparer le fichier</span></div>
+        <div class="line"><span class="prompt">$</span><span class="cmd">git commit -m "Ajoute ma présentation"</span><span class="comment"># enregistrer le changement</span></div>
+        <div class="line"><span class="prompt">$</span><span class="cmd">git push -u origin feature/memberX</span><span class="comment"># envoyer sur GitHub</span></div>
+        <div class="line"><span class="prompt">$</span><span class="cmd">git log --oneline --graph --all</span><span class="comment"># visualiser l'historique</span></div>
+        <div class="line"><span class="prompt">$</span><span class="cmd">git pull origin main</span><span class="comment"># récupérer les mises à jour</span></div>
+        <div class="line"><span class="prompt">$</span><span class="cmd">git merge feature/memberX</span><span class="comment"># fusionner une branche</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Atelier Git &amp; GitHub · 4 stagiaires · 1 objectif : ne plus jamais craindre un <code>rebase</code>.
+  </div>
+</footer>
+
+</body>
+</html>
